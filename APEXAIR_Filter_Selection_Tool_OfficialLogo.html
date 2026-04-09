@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEXAIR Filter Selection Tool</title>
+  <style>
+    :root {
+      --blue:#0b4ea2;
+      --dark:#16304a;
+      --light:#f5f7fb;
+      --border:#c9d2df;
+      --green:#d9f2d9;
+      --green-text:#126b12;
+      --red:#ffd9d9;
+      --red-text:#a11414;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #eef2f7;
+      color: #17212b;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(11,78,162,0.08);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #0b4ea2 0%, #16304a 100%);
+      color: white;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    .logo-box {
+      width: 78px;
+      height: 78px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 10px;
+    }
+    .header h1 {
+      margin:0;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+    }
+    .sub {
+      margin-top:6px;
+      font-size: 14px;
+      opacity: 0.95;
+      line-height: 1.5;
+    }
+    .body {
+      padding: 24px;
+      display:grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+    }
+    .panel {
+      border:1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fff;
+    }
+    .panel h2 {
+      margin:0 0 14px 0;
+      font-size:20px;
+      color: var(--dark);
+    }
+    .grid {
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 14px;
+      align-items:center;
+    }
+    label {
+      font-weight: 700;
+      color: var(--dark);
+      text-align:center;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 12px;
+      border:1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      text-align:center;
+      background: white;
+    }
+    .result-grid {
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 14px;
+      align-items:center;
+    }
+    .result-label {
+      font-weight:700;
+      color: var(--dark);
+      text-align:center;
+      padding: 10px;
+      border:1px solid var(--border);
+      border-radius: 10px;
+      background: var(--light);
+    }
+    .value {
+      text-align:center;
+      padding: 12px;
+      border:1px solid var(--border);
+      border-radius: 10px;
+      font-weight:700;
+      min-height: 46px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .pass {
+      background: var(--green);
+      color: var(--green-text);
+    }
+    .fail {
+      background: var(--red);
+      color: var(--red-text);
+    }
+    .note {
+      margin-top: 14px;
+      padding: 14px;
+      border:1px solid var(--border);
+      border-radius: 10px;
+      background: var(--light);
+      line-height: 1.55;
+      font-size: 14px;
+      text-align: center;
+    }
+    table {
+      width:100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    th, td {
+      border:1px solid var(--border);
+      padding:10px 8px;
+      text-align:center;
+    }
+    th { background: var(--light); color: var(--dark); }
+    .footer {
+      padding: 0 24px 24px;
+      color:#4a5a6a;
+      font-size: 12px;
+      line-height: 1.55;
+      text-align: center;
+    }
+    @media (max-width: 860px){
+      .body { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background:white; }
+      .wrap { margin:0; max-width:none; }
+      .card { box-shadow:none; border:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <div class="brand">
+          <div class="logo-box"><img src="data:image/png;base64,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" style="max-width:100%;max-height:100%;object-fit:contain;"/></div>
+          <div>
+            <h1>APEXAIR Filter Selection Tool</h1>
+            <div class="sub">Internal quick-check tool for G4 filter face velocity based on the approved <strong>nominal integer sizes</strong>.</div>
+          </div>
+        </div>
+        <div class="sub" style="max-width:320px;text-align:right;">
+          Simple standalone HTML tool for internal sharing.<br>
+          Open in any browser. Print to PDF if needed.
+        </div>
+      </div>
+      <div class="body">
+        <div class="panel">
+          <h2>Inputs</h2>
+          <div class="grid">
+            <label for="airflow">Airflow (L/s)</label>
+            <input id="airflow" type="number" value="300" min="0" step="1" />
+
+            <label for="size">Filter Size</label>
+            <select id="size"></select>
+
+            <label for="limit">Pass Limit Face Velocity (m/s)</label>
+            <input id="limit" type="number" value="1.2" min="0" step="0.1" />
+          </div>
+          <div class="note">
+            Select a nominal filter size from the dropdown and the tool will automatically calculate the face velocity and status.
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Nominal Size</th>
+                <th>Width (mm)</th>
+                <th>Height (mm)</th>
+              </tr>
+            </thead>
+            <tbody id="sizeTable"></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h2>Results</h2>
+          <div class="result-grid">
+            <div class="result-label">Selected Width (mm)</div>
+            <div id="width" class="value"></div>
+
+            <div class="result-label">Selected Height (mm)</div>
+            <div id="height" class="value"></div>
+
+            <div class="result-label">Filter Face Area (m²)</div>
+            <div id="area" class="value"></div>
+
+            <div class="result-label">Face Velocity (m/s)</div>
+            <div id="velocity" class="value"></div>
+
+            <div class="result-label">Status</div>
+            <div id="status" class="value"></div>
+          </div>
+          <div class="note">
+            <strong>PASS</strong> = face velocity is at or below the pass limit.<br>
+            <strong>TOO HIGH</strong> = face velocity is above the pass limit.
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        This internal tool was built from the logic and values in <strong>FILTER SELECTION.xlsx</strong>: input fields are <strong>Airflow (L/s)</strong>, <strong>Filter Size (dropdown)</strong>, pass limit is <strong>1.2 m/s</strong>, and the nominal dropdown sizes are <strong>400 X 400</strong>, <strong>500 X 500</strong>, <strong>600 X 300</strong>, <strong>600 X 500</strong>, and <strong>600 X 600</strong>.<br>
+        Note: the brand mark above is a clean APEXAIR-style SVG header for internal sharing because no official logo image file was included in the uploaded workbook.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sizes = [
+      { label: '400 X 400', w: 400, h: 400 },
+      { label: '500 X 500', w: 500, h: 500 },
+      { label: '600 X 300', w: 600, h: 300 },
+      { label: '600 X 500', w: 600, h: 500 },
+      { label: '600 X 600', w: 600, h: 600 }
+    ];
+
+    const sizeSelect = document.getElementById('size');
+    const sizeTable = document.getElementById('sizeTable');
+    const airflowInput = document.getElementById('airflow');
+    const limitInput = document.getElementById('limit');
+
+    sizes.forEach((s, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = s.label;
+      if (s.label === '600 X 600') opt.selected = true;
+      sizeSelect.appendChild(opt);
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${s.label}</td><td>${s.w}</td><td>${s.h}</td>`;
+      sizeTable.appendChild(tr);
+    });
+
+    function format(num, decimals) {
+      return Number(num).toFixed(decimals);
+    }
+
+    function calc() {
+      const idx = Number(sizeSelect.value);
+      const s = sizes[idx];
+      const airflowLs = Number(airflowInput.value || 0);
+      const limit = Number(limitInput.value || 0);
+
+      const area = (s.w / 1000) * (s.h / 1000);
+      const velocity = area > 0 ? (airflowLs / 1000) / area : 0;
+      const pass = velocity <= limit;
+
+      document.getElementById('width').textContent = s.w;
+      document.getElementById('height').textContent = s.h;
+      document.getElementById('area').textContent = format(area, 3);
+      document.getElementById('velocity').textContent = format(velocity, 2);
+
+      const statusEl = document.getElementById('status');
+      const velEl = document.getElementById('velocity');
+      statusEl.textContent = pass ? 'PASS' : 'TOO HIGH';
+      statusEl.className = 'value ' + (pass ? 'pass' : 'fail');
+      velEl.className = 'value ' + (pass ? 'pass' : 'fail');
+    }
+
+    [sizeSelect, airflowInput, limitInput].forEach(el => el.addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
